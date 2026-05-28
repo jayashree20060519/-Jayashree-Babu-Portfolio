@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact | Jayashree</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:rgba(99,102,241,0.18);
+      filter:blur(120px);
+      top:-100px;
+      left:-100px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:rgba(168,85,247,0.15);
+      filter:blur(120px);
+      bottom:-100px;
+      right:-100px;
+      z-index:-1;
+    }
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      position:fixed;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(15,23,42,0.4);
+      backdrop-filter:blur(15px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:28px;
+      background:linear-gradient(to right,#fff,#a5b4fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav a{
+      color:#e2e8f0;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#a5b4fc;
+    }
+
+    .contact-section{
+      min-height:100vh;
+      padding:130px 10% 100px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .contact-container{
+      width:100%;
+      max-width:1200px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .left h4{
+      color:#a5b4fc;
+      letter-spacing:2px;
+      margin-bottom:15px;
+    }
+
+    .left h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:25px;
+      background:linear-gradient(to right,#fff,#c4b5fd,#93c5fd);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .left p{
+      color:#cbd5e1;
+      line-height:2;
+      font-size:18px;
+      margin-bottom:35px;
+    }
+
+    .contact-info{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .contact-info a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .info-box{
+      background:rgba(30,41,59,0.6);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:22px;
+      border-radius:22px;
+      backdrop-filter:blur(15px);
+      transition:0.4s;
+    }
+
+    .info-box:hover{
+      transform:translateY(-8px);
+      border-color:rgba(165,180,252,0.3);
+      box-shadow:0 20px 40px rgba(99,102,241,0.18);
+    }
+
+    .info-box h3{
+      margin-bottom:10px;
+      font-size:22px;
+    }
+
+    .info-box p{
+      color:#cbd5e1;
+      word-break:break-word;
+    }
+
+    .form-box{
+      background:rgba(30,41,59,0.6);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:40px;
+      border-radius:35px;
+      backdrop-filter:blur(15px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .form-box::before{
+      content:'';
+      position:absolute;
+      width:220px;
+      height:220px;
+      background:rgba(99,102,241,0.18);
+      border-radius:50%;
+      filter:blur(80px);
+      top:-50px;
+      right:-50px;
+    }
+
+    .form-box h2{
+      font-size:36px;
+      margin-bottom:30px;
+      position:relative;
+      z-index:2;
+    }
+
+    .input-box{
+      margin-bottom:22px;
+      position:relative;
+      z-index:2;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:16px 20px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      color:white;
+      font-size:16px;
+      resize:none;
+    }
+
+    .input-box textarea{
+      height:140px;
+    }
+
+    .btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:18px;
+      background:linear-gradient(to right,#6366f1,#8b5cf6);
+      color:white;
+      font-size:17px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      position:relative;
+      z-index:2;
+      box-shadow:0 10px 30px rgba(99,102,241,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:900px){
+
+      .contact-container{
+        grid-template-columns:1fr;
+      }
+
+      .left h1{
+        font-size:45px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <nav>
+
+    <h1>Jayashree Babu</h1>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="certifications.html">Certificates</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <section class="contact-section">
+
+    <div class="contact-container">
+
+      <div class="left">
+
+        <h4>CONTACT ME</h4>
+
+        <h1>
+          Let’s Build <br>
+          Something Amazing.
+        </h1>
+
+        <p>
+          Open to internships, collaborations, development opportunities, and exciting tech projects. Feel free to connect with me.
+        </p>
+
+        <div class="contact-info">
+
+          <!-- EMAIL -->
+          <a href="mailto:jayashreeb1952006@gmail.com">
+            <div class="info-box">
+              <h3>📩 Email</h3>
+              <p>jayashreeb1952006@gmail.com</p>
+            </div>
+          </a>
+
+          <!-- LINKEDIN -->
+          <a href="https://www.linkedin.com/in/jayashree-babu-30451a307" target="_blank">
+            <div class="info-box">
+              <h3>🔗 LinkedIn</h3>
+              <p>linkedin.com/in/jayashree-babu-30451a307</p>
+            </div>
+          </a>
+
+          <!-- GITHUB -->
+          <a href="https://github.com/jayashree20060519" target="_blank">
+            <div class="info-box">
+              <h3>💻 GitHub</h3>
+              <p>github.com/jayashree20060519</p>
+            </div>
+          </a>
+
+          <!-- RESUME -->
+          <a href="JAYASHREE BABU RESUME.pdf" download>
+            <div class="info-box">
+              <h3>📄 Resume</h3>
+              <p>Download My Resume</p>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="form-box">
+
+        <h2>Send Message</h2>
+
+        <form>
+
+          <div class="input-box">
+            <input type="text" placeholder="Your Name" required>
+          </div>
+
+          <div class="input-box">
+            <input type="email" placeholder="Your Email" required>
+          </div>
+
+          <div class="input-box">
+            <textarea placeholder="Your Message"></textarea>
+          </div>
+
+          <button 
+            class="btn" 
+            type="button"
+            onclick="window.location.href='mailto:jayashreeb1952006@gmail.com?subject=Portfolio Contact&body=Hi Jayashree,'">
+
+            Send Message
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Jayashree | Aspiring Full Stack & AI-Driven Web Developer
+  </footer>
+
+</body>
+
+</html>
